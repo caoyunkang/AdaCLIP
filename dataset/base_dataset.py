@@ -69,7 +69,7 @@ class BaseDataset(data.Dataset):
             img_ls.append(img)
 
             if not data['anomaly']:
-                img_mask = Image.fromarray(np.zeros((img.size[0], img.size[1])), mode='L')
+                img_mask = Image.fromarray(np.zeros((img.size[0], img.size[1]), dtype=np.uint8), mode='L')
             else:
                 img_mask = np.array(Image.open(mask_path).convert('L')) > 0
                 img_mask = Image.fromarray(img_mask.astype(np.uint8) * 255, mode='L')
@@ -114,13 +114,13 @@ class BaseDataset(data.Dataset):
             else:
                 img = Image.open(img_path).convert('RGB')
             if anomaly == 0:
-                img_mask = Image.fromarray(np.zeros((img.size[0], img.size[1])), mode='L')
+                img_mask = Image.fromarray(np.zeros((img.size[0], img.size[1]), dtype=np.uint8), mode='L')
             else:
                 if data['mask_path']:
                     img_mask = np.array(Image.open(mask_path).convert('L')) > 0
                     img_mask = Image.fromarray(img_mask.astype(np.uint8) * 255, mode='L')
                 else:
-                    img_mask = Image.fromarray(np.zeros((img.size[0], img.size[1])), mode='L')
+                    img_mask = Image.fromarray(np.zeros((img.size[0], img.size[1]), dtype=np.uint8), mode='L')
         # Transforms
         if self.transform is not None:
             img = self.transform(img)
